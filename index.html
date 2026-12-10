@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal FEM Tutor</title>
+<meta name="claude:search" content="An interactive finite element learning tool for 1D and 2D steady-state heat conduction. Users define rods or triangular meshes with conductivity, heat generation, heat flux, convection and fixed temperatures, then step through element matrices, assembly, the reduced system, nodal temperatures, heat flux and the energy balance. Includes temperature profiles, contour plots with flux arrows and textbook test cases.">
+<meta name="description" content="Interactive step-by-step learning tool for 1D and 2D steady-state heat conduction with finite elements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<link rel="stylesheet" href="lib/styles.css">
+</head>
+<body>
+<header id="top">
+  <h1>Thermal FEM Tutor<small>1D and 2D steady-state heat conduction, step by step</small></h1>
+  <div class="spacer"></div>
+  <label class="row" style="gap:6px;font-size:13px;color:var(--mut)">Test case
+    <select id="caseSel" aria-label="Built-in test case"></select>
+  </label>
+  <button class="btn" id="btnNew1" title="Start an empty 1D model">New 1D</button>
+  <button class="btn" id="btnNew2" title="Start an empty 2D model">New 2D</button>
+  <button class="btn" id="btnImport" title="Load a model saved as JSON">Import</button>
+  <button class="btn" id="btnExport" title="Save the current model as JSON">Export</button>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+</header>
+<div id="layout">
+  <nav id="nav" aria-label="Solution steps"></nav>
+  <main id="main"></main>
+</div>
+<script src="lib/fem-common.js"></script>
+<script src="thermal-core.js"></script>
+<script src="thermal-cases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
